@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: dom_db
+    restart: always
+    environment:
+      POSTGRES_USER: domuser
+      POSTGRES_PASSWORD: dompass
+      POSTGRES_DB: domdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: dom_api
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+psycopg2://domuser:dompass@db:5432/domdb
+      API_URL: http://0.0.0.0:8000
+      ENV: prod
+      RUN_SCRAPER: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./downloads:/code/downloads
+
+volumes:
+  postgres_data:

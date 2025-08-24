@@ -1,0 +1,5 @@
+selenium>=4.23
+webdriver-manager==4.0.2
+requests==2.32.3
+python-dotenv==1.0.1
+tenacity==8.3.0
