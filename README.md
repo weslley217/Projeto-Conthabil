@@ -18,8 +18,8 @@ Automação para baixar os Diários Oficiais do Município de Natal/RN, fazer up
 
 1. Clone o repositório:
     ```sh
-    git clone https://github.com/seu-usuario/conthabil-dom-bot.git
-    cd conthabil-dom-bot
+    git clone https://github.com/weslley217/Projeto-Conthabil.git
+    cd Projeto-Conthabil
     ```
 
 2. Copie o arquivo de variáveis de ambiente:
